@@ -2,6 +2,7 @@
 
     namespace Tobya\Docto;
 
+    use Illuminate\Support\Str;
     use Illuminate\Support\Collection;
     use Illuminate\Support\Facades\Process;
 
@@ -16,6 +17,9 @@
 
         protected Collection $parameters;
 
+        protected array $command_run_output;
+
+        public $ConvertedFiles = [];
 
         public function __construct()
         {
@@ -30,7 +34,12 @@
             });
             $result = Process::command(config('docto.path') . $doctoParam)->run();
             echo $doctoParam;
-            print_r( $result->output());
+            $this->command_run_result = $result;
+            $this->command_run_output = explode ("\n", $result->output());
+            $this->ConvertedFiles();
+            print_r( $this->command_run_output);
+            print_r( $this->ConvertedFiles());
+
     }
 
 
@@ -56,5 +65,24 @@
         {
             $this->parameters[$parameter] = $value;
             return $this;
+        }
+
+        public function ConvertedFiles()
+        {
+            if ( count($this->ConvertedFiles ) > 0){
+                return $this->ConvertedFiles;
+
+            }
+            if ($this->command_run_output <> null){
+                collect($this->command_run_output)->each(function ($line) {
+                    //File Converted: C:\DriveETemp\OutputsAB\thisisoutputfilename.pdf
+                    $sline = Str($line);
+                    if($sline->contains('File Converted:')){
+                         $fn = $sline->after('File Converted:');
+                         $this->ConvertedFiles[] = trim($fn);
+                    }
+                });
+            }
+            return $this->ConvertedFiles;
         }
     }

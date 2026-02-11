@@ -18,8 +18,9 @@ class DoctoServiceProvider extends PackageServiceProvider
         $package
             ->name('doctowrapper')
             ->hasConfigFile('docto')
-            ->hasViews()
+         //   ->hasViews()
            // ->hasMigration('create_doctowrapper_table')
-            ->hasCommand(DoctoCommand::class);
+            //->hasCommand(DoctoCommand::class);
+        ;
     }
 }
