@@ -5,15 +5,12 @@
 [![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/tobya/doctowrapper/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/tobya/doctowrapper/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/tobya/doctowrapper.svg?style=flat-square)](https://packagist.org/packages/tobya/doctowrapper)
 
-This is where your description should go. Limit it to a paragraph or two. Consider adding a small example.
+This is a very simple wrapper around the [DocTo](https://github.com/tobya/Docto) command line tool.
+
 
 ## Support us
 
-[<img src="https://github-ads.s3.eu-central-1.amazonaws.com/DocToWrapper.jpg?t=1" width="419px" />](https://spatie.be/github-ad-click/DocToWrapper)
-
-We invest a lot of resources into creating [best in class open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
-
-We highly appreciate you sending us a postcard from your hometown, mentioning which of our package(s) you are using. You'll find our address on [our contact page](https://spatie.be/about-us). We publish all received postcards on [our virtual postcard wall](https://spatie.be/open-source/postcards).
+Visit [Docto.Works](https://docto.works)
 
 ## Installation
 
@@ -21,13 +18,6 @@ You can install the package via composer:
 
 ```bash
 composer require tobya/doctowrapper
-```
-
-You can publish and run the migrations with:
-
-```bash
-php artisan vendor:publish --tag="doctowrapper-migrations"
-php artisan migrate
 ```
 
 You can publish the config file with:
@@ -40,20 +30,19 @@ This is the contents of the published config file:
 
 ```php
 return [
+
+    'path' => env('DOCTO_PATH', ''),
 ];
 ```
 
-Optionally, you can publish the views using
-
-```bash
-php artisan vendor:publish --tag="doctowrapper-views"
-```
 
 ## Usage
 
 ```php
-$docto = new Tobya\Docto();
-echo $docto->echoPhrase('Hello, Tobya!');
+ \Tobya\Docto\Facades\Docto::Input('C:\Temp\Dump\\')
+        ->output('C:\OutputsABC')
+        ->format('wdformatPDF')        
+        ->convert();
 ```
 
 ## Testing
@@ -62,13 +51,7 @@ echo $docto->echoPhrase('Hello, Tobya!');
 composer test
 ```
 
-## Changelog
 
-Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
-
-## Contributing
-
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
 
 ## Security Vulnerabilities
 
