@@ -19,15 +19,24 @@
             $this->parameters = collect();
         }
 
-        public function Parameter($parameter, $value = '')
+        public function Parameter($parameter, $value = null):self
         {
             $this->parameters[$parameter] = $value;
             return $this;
         }
 
+        public function param($parameter, $value = ''): self
+        {
+            return $this->parameter($parameter, $value);
+        }
+
         public function build_commandline(){
                $cmdLine_with_Params = $this->parameters->reduce(function ($parameterString, $parameterValue, $parameterName) {
-                $parameterString .= " $parameterName \"$parameterValue\" ";
+                   if (is_null($parameterValue)) {
+                    $parameterString .= " $parameterName ";
+                   } else {
+                    $parameterString .= " $parameterName \"$parameterValue\" ";
+                   }
                 return $parameterString;
             });
                $this->commandline_with_params = $this->getEXEPath() . ' ' . $cmdLine_with_Params;
